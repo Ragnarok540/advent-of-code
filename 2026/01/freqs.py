@@ -2,7 +2,7 @@ freqs = {}
 # most_common = True
 most_common = False
 
-with open('input_1.txt', 'r') as input:
+with open('input.txt', 'r') as input:
     for line in input:
         number = int(line)
         try:
@@ -29,5 +29,6 @@ for key, _ in sorted_freqs.items():
 
 print(result)
 
+# python3 freqs.py
 # most common: 208811148
 # least common: 36672000
