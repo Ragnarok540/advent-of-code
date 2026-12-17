@@ -17,7 +17,17 @@ class RPS(Enum):
                 return cls.ROCK
 
     @classmethod
-    def score_round(cls, round):
+    def loser(cls, move):
+        match move:
+            case cls.PAPER:
+                return cls.ROCK
+            case cls.SCISSORS:
+                return cls.PAPER
+            case cls.ROCK:
+                return cls.SCISSORS
+
+    @classmethod
+    def score_round_part_1(cls, round):
         opp_moves = {
             'A': cls.ROCK,
             'B': cls.PAPER,
@@ -36,6 +46,22 @@ class RPS(Enum):
         if cls.winner(opp_moves[opp]) == you_moves[you]:
             return 6 + you_moves[you].value
 
+    @classmethod
+    def score_round_part_2(cls, round):
+        opp_moves = {
+            'A': cls.ROCK,
+            'B': cls.PAPER,
+            'C': cls.SCISSORS
+        }
+        opp, you = round
+        match you:
+            case 'X':
+                return cls.loser(opp_moves[opp]).value
+            case 'Y':
+                return 3 + opp_moves[opp].value
+            case 'Z':
+                return 6 + cls.winner(opp_moves[opp]).value
+
 
 rounds = []
 
@@ -43,10 +69,12 @@ with open('input.txt', 'r') as input:
     for line in input:
         rounds.append(tuple(line.split()))
 
-total = 0
+total_part_1 = 0
+total_part_2 = 0
 
 for round in rounds:
-    score = RPS.score_round(round)
-    total += score
+    total_part_1 += RPS.score_round_part_1(round)
+    total_part_2 += RPS.score_round_part_2(round)
 
-print('part 1:', total)  # 10718
+print('part 1:', total_part_1)  # 10718
+print('part 2:', total_part_2)  # 14652
