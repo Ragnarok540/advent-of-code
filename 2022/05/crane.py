@@ -28,8 +28,8 @@ def matrix_to_stacks(matrix, levels):
     return stacks
 
 
-def apply_step(stacks, step):
-    stcks = stacks.copy()
+def apply_step_part_1(stacks, step):
+    stacks_1 = stacks.copy()
     tokens = step.split()
     assert tokens[0] == 'move'
     moves = int(tokens[1])
@@ -37,12 +37,26 @@ def apply_step(stacks, step):
     source = int(tokens[3]) - 1
     assert tokens[4] == 'to'
     sink = int(tokens[5]) - 1
-
     for _ in range(moves):
-        crate = stcks[source].pop()
-        stcks[sink].append(crate)
+        crate = stacks_1[source].pop()
+        stacks_1[sink].append(crate)
+    return stacks_1
 
-    return stcks
+
+def apply_step_part_2(stacks, step):
+    stacks_2 = stacks.copy()
+    tokens = step.split()
+    assert tokens[0] == 'move'
+    moves = int(tokens[1])
+    assert tokens[2] == 'from'
+    source = int(tokens[3]) - 1
+    assert tokens[4] == 'to'
+    sink = int(tokens[5]) - 1
+    crates = []
+    for _ in range(moves):
+        crates.append(stacks_2[source].pop())
+    stacks_2[sink].extend(list(reversed(crates)))
+    return stacks_2
 
 
 def top_crates(stacks):
@@ -68,8 +82,16 @@ with open('input.txt', 'r') as input:
 
 matrix = crates_to_matrix(crates)
 stacks = matrix_to_stacks(matrix, len(crates[-1].split()))
+part = 2
 
-for step in program:
-    stacks = apply_step(stacks, step)
+if part == 1:
+    for step in program:
+        stacks = apply_step_part_1(stacks, step)
 
-print(top_crates(stacks))  # BZLVHBWQF
+    print('part 1:', top_crates(stacks))  # BZLVHBWQF
+
+if part == 2:
+    for step in program:
+        stacks = apply_step_part_2(stacks, step)
+
+    print('part 2:', top_crates(stacks))  # TDGJQTZSL
