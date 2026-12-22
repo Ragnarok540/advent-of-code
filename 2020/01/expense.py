@@ -14,3 +14,17 @@ for v1 in values:
             break
     if exit:
         break
+
+exit = False
+
+for v1 in values:
+    for v2 in values:
+        for v3 in values:
+            if v1 + v2 + v3 == 2020:
+                print('part 2:', v1 * v2 * v3)  # 116168640
+                exit = True
+                break
+        if exit:
+            break
+    if exit:
+        break
